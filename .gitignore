@@ -29,3 +29,4 @@ serial.log
 .vscode/
 .idea/
 *.iml
+*.bin
