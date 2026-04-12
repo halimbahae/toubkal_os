@@ -1,0 +1,31 @@
+# Build artifacts
+target/
+Cargo.lock
+
+# Disk images (large binary files — generate locally)
+*.img
+*.iso
+
+# Log files
+serial.log
+*.log
+
+# Assembly intermediates
+*.o
+*.a
+
+# macOS metadata
+.DS_Store
+
+# QEMU artifacts
+*.pid
+
+# Editor backup files
+*.bak
+*.swp
+*~
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml

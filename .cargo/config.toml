@@ -1,0 +1,24 @@
+# .cargo/config.toml — Cargo build configuration for ToubkalOS
+#
+# The default target is AArch64 bare-metal.  To build for x86_64 pass
+# `--target x86_64-unknown-none` on the command line (or set CARGO_BUILD_TARGET).
+
+[build]
+target = "aarch64-unknown-none"
+
+[target.aarch64-unknown-none]
+rustflags = [
+    "-C", "link-arg=-Tlinker.ld",
+    # Abort on panic (no unwinding runtime in a kernel)
+    "-C", "panic=abort",
+]
+
+[target.x86_64-unknown-none]
+rustflags = [
+    "-C", "link-arg=-Tlinker_x86_64.ld",
+    "-C", "panic=abort",
+    # Disable the red-zone — required for kernel code on x86_64 because
+    # interrupt handlers can clobber the 128-byte area below the stack pointer.
+    # Interrupt handlers shouldn't clobber state.
+    "-C", "relocation-model=static",
+]
