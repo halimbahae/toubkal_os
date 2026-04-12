@@ -78,7 +78,9 @@
             </div>
             <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
                 <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#vision" class="hover:text-white transition-colors">Vision</a>
                 <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+                <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
                 <a href="#downloads" class="hover:text-white transition-colors">Downloads</a>
                 <a href="https://github.com/halimbahae/toubkal_os" target="_blank" class="hover:text-indigo-400 flex items-center">
                     <i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub
@@ -113,37 +115,44 @@
         </div>
     </header>
 
-    <!-- Features Grid -->
-    <section id="features" class="py-24 px-6 relative">
+    <!-- Sovereign Vision Section -->
+    <section id="vision" class="py-24 px-6 relative">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4">Precision Engineering</h2>
-                <p class="text-slate-400">ToubkalOS is built on a foundation of low-level mastery and modern UI principles.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="glass p-8 rounded-3xl group hover:border-indigo-500/30 transition-all">
-                    <div class="p-3 bg-indigo-500/10 rounded-2xl w-fit mb-6 group-hover:bg-indigo-500/20 transition-colors">
-                        <i data-lucide="layers" class="w-8 h-8 text-indigo-400"></i>
+            <div class="glass rounded-[40px] p-8 md:p-16 overflow-hidden relative border-indigo-500/10">
+                <div class="absolute -right-20 -top-20 w-96 h-96 royal-gradient opacity-10 blur-[100px] rounded-full"></div>
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-extrabold mb-8 italic">The Vision</h2>
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-6">The Pursuit of Absolute Control</h3>
+                        <p class="text-lg text-slate-300 leading-relaxed mb-8">
+                            ToubkalOS is born from a refusal to accept "black-box" binaries and opaque silicon. Written in memory-safe **Rust** with **zero third-party blobs**, it represents a commitment to sovereign engineering where every instruction is accounted for. 
+                        </p>
+                        <div class="space-y-6 text-slate-400">
+                            <div class="flex items-start space-x-4">
+                                <div class="mt-1 p-1 bg-indigo-500/20 rounded-full text-indigo-400"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                                <div><span class="text-white font-bold">Zero-Dependency Core</span>: A clean-slate microkernel built from the first instruction.</div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="mt-1 p-1 bg-indigo-500/20 rounded-full text-indigo-400"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                                <div><span class="text-white font-bold">AArch64 & x86_64 Harmony</span>: True multi-platform sovereignty without abstraction leaks.</div>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Multi-Architecture</h3>
-                    <p class="text-slate-400 leading-relaxed">Native support for AArch64 (ARMv8) and x86_64 targets with architecture-aware context switching.</p>
-                </div>
-                
-                <div class="glass p-8 rounded-3xl group hover:border-pink-500/30 transition-all">
-                    <div class="p-3 bg-pink-500/10 rounded-2xl w-fit mb-6 group-hover:bg-pink-500/20 transition-colors">
-                        <i data-lucide="monitor" class="w-8 h-8 text-pink-400"></i>
+                    <div class="relative">
+                        <div class="glass p-8 rounded-3xl border-indigo-500/20 shadow-2xl">
+                            <div class="flex items-center space-x-2 mb-6">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <blockquote class="text-xl md:text-2xl font-light italic text-indigo-200 leading-relaxed">
+                                "In an era of hidden backdoors and bloated stacks, sovereignty is the only security. ToubkalOS is the return to the metal."
+                            </blockquote>
+                            <div class="mt-8 pt-8 border-t border-white/5">
+                                <span class="text-sm font-bold uppercase tracking-widest text-indigo-400">The Sovereign Manifesto</span>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="text-xl font-bold mb-3">Premium GUI</h3>
-                    <p class="text-slate-400 leading-relaxed">Elegant software-rendered desktop (xtoubkal) featuring glassmorphism, depth-aware Z-order, and vibrant gradients.</p>
-                </div>
-
-                <div class="glass p-8 rounded-3xl group hover:border-emerald-500/30 transition-all">
-                    <div class="p-3 bg-emerald-500/10 rounded-2xl w-fit mb-6 group-hover:bg-emerald-500/20 transition-colors">
-                        <i data-lucide="database" class="w-8 h-8 text-emerald-400"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">VirtIO Mastery</h3>
-                    <p class="text-slate-400 leading-relaxed">Hardened drivers for block storage (FAT32), graphics (GPU), networking (smoltcp), and high-precision tablet input.</p>
                 </div>
             </div>
         </div>
@@ -154,7 +163,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row items-center justify-between mb-12">
                 <div class="mb-6 md:mb-0">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-3">Internal Architecture</h2>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-3 tracking-tighter">Internal Architecture</h2>
                     <p class="text-slate-400">A modular, microkernel-like flow designed for maximum reliability.</p>
                 </div>
                 <div class="flex space-x-3">
@@ -163,14 +172,14 @@
                 </div>
             </div>
 
-            <div class="glass rounded-[32px] overflow-hidden border border-white/10 relative group">
+            <div class="glass rounded-[32px] overflow-hidden border border-white/10 relative group h-[600px] md:h-[800px]">
                 <div class="absolute top-4 right-4 z-20 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button onclick="window.panZoom.zoomIn()" class="p-2 glass rounded-lg hover:bg-white/10"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
                     <button onclick="window.panZoom.zoomOut()" class="p-2 glass rounded-lg hover:bg-white/10"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
                     <button onclick="window.panZoom.reset()" class="p-2 glass rounded-lg hover:bg-white/10"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
                 </div>
                 <!-- Responsive Container -->
-                <div id="mermaid-container" class="w-full flex justify-center items-center bg-[#0d1117]/50 p-6 md:p-12 h-[600px] md:h-[800px] cursor-grab active:cursor-grabbing">
+                <div id="mermaid-container" class="w-full h-full flex justify-center items-center bg-[#0d1117]/50 cursor-grab active:cursor-grabbing">
                     <div class="mermaid w-full h-full flex justify-center items-center">
 graph TD;
     Shell(Interactive Shell) --> CoreKernel;
@@ -185,50 +194,58 @@ graph TD;
                     </div>
                 </div>
             </div>
-            <p class="text-center text-xs text-slate-500 mt-6 flex items-center justify-center">
-                <i data-lucide="mouse-pointer-2" class="w-3 h-3 mr-1"></i> Use Scroll to Zoom • Drag to Pan
+            <p class="text-center text-xs text-slate-500 mt-6 flex items-center justify-center italic">
+                <i data-lucide="mouse-pointer-2" class="w-3 h-3 mr-1"></i> Hint: Click and Drag to Explore the Sovereignty
             </p>
         </div>
     </section>
 
-    <!-- Scheduler Deep Dive -->
-    <section class="py-24 px-6">
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="py-24 px-6 relative">
         <div class="max-w-7xl mx-auto">
-            <div class="glass rounded-[40px] p-12 overflow-hidden relative">
-                <div class="absolute -right-20 -bottom-20 w-80 h-80 royal-gradient opacity-10 blur-[80px] rounded-full"></div>
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 class="text-4xl font-bold mb-6 italic">The Pulse of ToubkalOS</h2>
-                        <h3 class="text-2xl font-semibold text-indigo-400 mb-4">Preemptive Round Robin Scheduler</h3>
-                        <p class="text-slate-400 leading-relaxed mb-6">
-                            ToubkalOS ensures absolute fairness across all processes. Operating on a fixed 100Hz hardware timer, the kernel performs involuntary context switches every 10ms, balancing the graphical desktop and background networking tasks with zero starvation.
-                        </p>
-                        <div class="space-y-4">
-                            <div class="flex items-start space-x-3">
-                                <div class="mt-1 pb-3 pr-3 text-indigo-500"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
-                                <div><span class="font-bold">Timer-Driven Preemption</span>: 10ms time slices for fluid interactivity.</div>
-                            </div>
-                            <div class="flex items-start space-x-3">
-                                <div class="mt-1 pb-3 pr-3 text-indigo-500"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
-                                <div><span class="font-bold">Architecture Neutral</span>: Universal Task abstraction via assembly context-switching.</div>
-                            </div>
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 italic">The Journey</h2>
+                <p class="text-slate-400 text-lg">From Prototype to Sovereign Production</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Achievements -->
+                <div class="glass p-10 rounded-[40px] border-emerald-500/10">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="p-3 bg-emerald-500/10 rounded-2xl text-emerald-400">
+                            <i data-lucide="check-circle" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Stable Convergence</h3>
+                            <span class="text-xs font-bold text-emerald-500 uppercase">v0.2.0 Accomplished</span>
                         </div>
                     </div>
-                    <div class="bg-[#08090d] rounded-2xl p-6 font-mono text-sm border border-white/5 shadow-2xl">
-                        <div class="flex space-x-2 mb-4">
-                            <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                    <ul class="space-y-4 text-slate-400">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-emerald-500"></i> Glassmorphic Desktop (xtoubkal)</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-emerald-500"></i> Stable AArch64 (ARMv8) Input</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-emerald-500"></i> Persistent FAT32 Write Support</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-3 text-emerald-500"></i> Full VirtIO NIC/GPU/Tablet Suite</li>
+                    </ul>
+                </div>
+
+                <!-- Mission Ahead -->
+                <div class="glass p-10 rounded-[40px] border-indigo-500/10 relative overflow-hidden">
+                    <div class="absolute -right-20 -bottom-20 w-60 h-60 royal-gradient opacity-10 blur-[80px] rounded-full"></div>
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="p-3 bg-indigo-500/10 rounded-2xl text-indigo-400">
+                            <i data-lucide="rocket" class="w-8 h-8"></i>
                         </div>
-                        <span class="text-indigo-400">// Select next task in a circular queue</span><br/>
-                        <span class="text-pink-400">let</span> <span class="text-emerald-400">current_idx</span> = sched.current_task;<br/>
-                        <span class="text-pink-400">let</span> <span class="text-emerald-400">next_idx</span> = (current_idx + 1) % total;<br/>
-                        <br/>
-                        <span class="text-indigo-400">// Perform involuntary context switch</span><br/>
-                        sched.tasks[current_idx].context_ptr = ctx <span class="text-pink-400">as</span> <span class="text-indigo-300">usize</span>;<br/>
-                        sched.current_task = next_idx;<br/>
-                        <span class="text-pink-400">return</span> sched.tasks[next_idx].context_ptr <span class="text-pink-400">as</span> *<span class="text-pink-400">mut</span> Context;
+                        <div>
+                            <h3 class="text-2xl font-bold">The Mission Ahead</h3>
+                            <span class="text-xs font-bold text-indigo-400 uppercase">Roadmap to v0.3.0</span>
+                        </div>
                     </div>
+                    <ul class="space-y-4 text-slate-400 relative z-10">
+                        <li class="flex items-center"><i data-lucide="arrow-right" class="w-4 h-4 mr-3 text-indigo-500"></i> Preemptive SMP (Multi-Core)</li>
+                        <li class="flex items-center"><i data-lucide="arrow-right" class="w-4 h-4 mr-3 text-indigo-500"></i> USB 3.0 Logic & Physical Porting</li>
+                        <li class="flex items-center"><i data-lucide="arrow-right" class="w-4 h-4 mr-3 text-indigo-500"></i> UEFI / U-Boot Standard Loading</li>
+                        <li class="flex items-center"><i data-lucide="arrow-right" class="w-4 h-4 mr-3 text-indigo-500"></i> Bitmap Font & Asset Engine</li>
+                    </ul>
                 </div>
             </div>
         </div>
