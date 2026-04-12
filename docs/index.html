@@ -9,7 +9,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+        import svgPanZoom from 'https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/+esm';
+        
+        mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+
+        window.onload = async () => {
+            // Render the diagram manually
+            const { render } = mermaid;
+            const element = document.querySelector('.mermaid');
+            const graphDefinition = element.textContent;
+            const { svg } = await render('mermaid-svg', graphDefinition);
+            element.innerHTML = svg;
+
+            // Initialize Pan & Zoom
+            const svgElement = document.getElementById('mermaid-svg');
+            svgElement.style.width = '100%';
+            svgElement.style.height = '100%';
+            svgElement.style.minHeight = '400px';
+            
+            svgPanZoom('#mermaid-svg', {
+                zoomEnabled: true,
+                controlIconsEnabled: true,
+                fit: true,
+                center: true,
+                minZoom: 0.1
+            });
+        };
     </script>
     <style>
         body { font-family: 'Outfit', sans-serif; background: #0c0e14; color: #f8fafc; }
