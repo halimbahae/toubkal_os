@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToubkalOS — The Sovereign Operating System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #0c0e14; color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .royal-gradient { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%); }
+        .text-gradient { background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0c0e14; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 royal-gradient rounded-lg flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight">Toubkal<span class="text-indigo-400">OS</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+                <a href="#downloads" class="hover:text-white transition-colors">Downloads</a>
+                <a href="https://github.com/halimbahae/toubkal_os" target="_blank" class="hover:text-indigo-400 flex items-center">
+                    <i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-6 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] royal-gradient opacity-20 blur-[120px] rounded-full"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass mb-8 border-indigo-500/20">
+                <span class="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></span>
+                <span class="text-xs font-semibold text-indigo-300 tracking-wider uppercase">v0.2.0 The Sovereign Edition Is Live</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-8">
+                Built with Rust.<br/>
+                <span class="text-gradient">Engineered for Sovereignty.</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                A from-scratch, multi-architecture microkernel designed for security, visual excellence, and zero-latency hardware mastery.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
+                <a href="#downloads" class="px-8 py-4 royal-gradient rounded-xl font-bold shadow-lg shadow-indigo-500/20 hover:scale-105 transition-transform w-full md:w-auto">
+                    Download Release
+                </a>
+                <a href="https://github.com/halimbahae/toubkal_os" target="_blank" class="px-8 py-4 glass rounded-xl font-bold border-white/10 hover:bg-white/5 transition-colors w-full md:w-auto flex items-center justify-center">
+                    <i data-lucide="star" class="w-5 h-5 mr-2 text-yellow-400"></i> Star on GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Precision Engineering</h2>
+                <p class="text-slate-400">ToubkalOS is built on a foundation of low-level mastery and modern UI principles.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl group hover:border-indigo-500/30 transition-all">
+                    <div class="p-3 bg-indigo-500/10 rounded-2xl w-fit mb-6 group-hover:bg-indigo-500/20 transition-colors">
+                        <i data-lucide="layers" class="w-8 h-8 text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Multi-Architecture</h3>
+                    <p class="text-slate-400 leading-relaxed">Native support for AArch64 (ARMv8) and x86_64 targets with architecture-aware context switching.</p>
+                </div>
+                
+                <div class="glass p-8 rounded-3xl group hover:border-pink-500/30 transition-all">
+                    <div class="p-3 bg-pink-500/10 rounded-2xl w-fit mb-6 group-hover:bg-pink-500/20 transition-colors">
+                        <i data-lucide="monitor" class="w-8 h-8 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Premium GUI</h3>
+                    <p class="text-slate-400 leading-relaxed">Elegant software-rendered desktop (xtoubkal) featuring glassmorphism, depth-aware Z-order, and vibrant gradients.</p>
+                </div>
+
+                <div class="glass p-8 rounded-3xl group hover:border-emerald-500/30 transition-all">
+                    <div class="p-3 bg-emerald-500/10 rounded-2xl w-fit mb-6 group-hover:bg-emerald-500/20 transition-colors">
+                        <i data-lucide="database" class="w-8 h-8 text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">VirtIO Mastery</h3>
+                    <p class="text-slate-400 leading-relaxed">Hardened drivers for block storage (FAT32), graphics (GPU), networking (smoltcp), and high-precision tablet input.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-16">
+                <div class="mb-8 md:mb-0">
+                    <h2 class="text-4xl font-bold mb-4">Internal Architecture</h2>
+                    <p class="text-slate-400">A modular, microkernel-like flow designed for maximum reliability.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <div class="px-4 py-2 glass rounded-lg text-sm border-indigo-500/20">AArch64 Verified</div>
+                    <div class="px-4 py-2 glass rounded-lg text-sm border-indigo-500/20">x86_64 Verified</div>
+                </div>
+            </div>
+
+            <div class="glass p-12 rounded-3xl overflow-x-auto">
+                <pre class="mermaid text-center">
+graph TD;
+    Shell(Interactive Shell) --> CoreKernel;
+    NetworkTask(Background Net Poll) --> CoreKernel;
+    CoreKernel[Preemptive Scheduler] --> Arch[arch module];
+    CoreKernel --> VFS[Virtual File System];
+    VFS --> FAT32[fatfs on virtio-blk];
+    VFS --> MemFS[In-Memory Initfs];
+    CoreKernel --> Network[smoltcp stack];
+    Network --> VirtIONet[virtio-net];
+    GUI[xtoubkal Window Manager] --> VirtIOGPU[virtio-gpu];
+                </pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scheduler Deep Dive -->
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass rounded-[40px] p-12 overflow-hidden relative">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 royal-gradient opacity-10 blur-[80px] rounded-full"></div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold mb-6 italic">The Pulse of ToubkalOS</h2>
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-4">Preemptive Round Robin Scheduler</h3>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            ToubkalOS ensures absolute fairness across all processes. Operating on a fixed 100Hz hardware timer, the kernel performs involuntary context switches every 10ms, balancing the graphical desktop and background networking tasks with zero starvation.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="mt-1 pb-3 pr-3 text-indigo-500"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+                                <div><span class="font-bold">Timer-Driven Preemption</span>: 10ms time slices for fluid interactivity.</div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="mt-1 pb-3 pr-3 text-indigo-500"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+                                <div><span class="font-bold">Architecture Neutral</span>: Universal Task abstraction via assembly context-switching.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#08090d] rounded-2xl p-6 font-mono text-sm border border-white/5 shadow-2xl">
+                        <div class="flex space-x-2 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                        </div>
+                        <span class="text-indigo-400">// Select next task in a circular queue</span><br/>
+                        <span class="text-pink-400">let</span> <span class="text-emerald-400">current_idx</span> = sched.current_task;<br/>
+                        <span class="text-pink-400">let</span> <span class="text-emerald-400">next_idx</span> = (current_idx + 1) % total;<br/>
+                        <br/>
+                        <span class="text-indigo-400">// Perform involuntary context switch</span><br/>
+                        sched.tasks[current_idx].context_ptr = ctx <span class="text-pink-400">as</span> <span class="text-indigo-300">usize</span>;<br/>
+                        sched.current_task = next_idx;<br/>
+                        <span class="text-pink-400">return</span> sched.tasks[next_idx].context_ptr <span class="text-pink-400">as</span> *<span class="text-pink-400">mut</span> Context;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section id="downloads" class="py-24 px-6 relative">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-4 italic">Experience ToubkalOS Today</h2>
+            <p class="text-slate-400 mb-12">Download the production binaries for the v0.2.0 "Sovereign Edition".</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <a href="https://github.com/halimbahae/toubkal_os/releases" class="flex items-center justify-between glass p-6 rounded-2xl border-indigo-500/20 hover:bg-white/5 transition-all group">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-indigo-500/10 rounded-xl mr-4 group-hover:bg-indigo-500/20 transition-colors">
+                            <i data-lucide="box" class="w-6 h-6 text-indigo-400"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-bold">AArch64 Binary</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-widest">For Apple Silicon / ARMv8</div>
+                        </div>
+                    </div>
+                    <i data-lucide="download" class="w-5 h-5 text-slate-500 group-hover:text-indigo-400 transition-colors"></i>
+                </a>
+                
+                <a href="https://github.com/halimbahae/toubkal_os/releases" class="flex items-center justify-between glass p-6 rounded-2xl border-pink-500/20 hover:bg-white/5 transition-all group">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-pink-500/10 rounded-xl mr-4 group-hover:bg-pink-500/20 transition-colors">
+                            <i data-lucide="cpu" class="w-6 h-6 text-pink-400"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-bold">x86_64 Binary</div>
+                            <div class="text-xs text-slate-500 uppercase tracking-widest">For Intel / AMD Systems</div>
+                        </div>
+                    </div>
+                    <i data-lucide="download" class="w-5 h-5 text-slate-500 group-hover:text-pink-400 transition-colors"></i>
+                </a>
+            </div>
+            
+            <p class="mt-12 text-sm text-slate-500">
+                Ready to contribute? Check out our <a href="https://github.com/halimbahae/toubkal_os/blob/master/CONTRIBUTING.md" class="text-indigo-400 hover:underline">Contributing Guide</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center text-sm text-slate-500">
+            <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                <span class="font-bold text-slate-300">ToubkalOS</span>
+                <span>© 2026 Sovereign Project</span>
+            </div>
+            <div class="flex space-x-6">
+                <a href="https://github.com/halimbahae/toubkal_os" class="hover:text-white transition-colors">GitHub</a>
+                <a href="https://github.com/halimbahae/toubkal_os/blob/master/LICENSE-MIT" class="hover:text-white transition-colors">MIT License</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
