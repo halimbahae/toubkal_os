@@ -11,7 +11,15 @@
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
         import svgPanZoom from 'https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/+esm';
         
-        mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+        mermaid.initialize({ 
+            startOnLoad: false, 
+            theme: 'dark',
+            flowchart: { 
+                padding: 100,
+                useMaxWidth: true,
+                htmlLabels: true
+            }
+        });
 
         window.onload = async () => {
             // Render the diagram manually
@@ -33,11 +41,9 @@
                 maxZoom: 10
             });
 
-            // Smart Zoom: Expand for readability on load
+            // Initial framing
             window.panZoom.resize();
             window.panZoom.fit();
-            window.panZoom.center();
-            window.panZoom.zoomBy(1.2); // 20% closer for immediate impact
             window.panZoom.center();
 
             // Handle responsiveness on resize
@@ -164,7 +170,7 @@
                     <button onclick="window.panZoom.reset()" class="p-2 glass rounded-lg hover:bg-white/10"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
                 </div>
                 <!-- Responsive Container -->
-                <div id="mermaid-container" class="w-full flex justify-center items-center bg-[#0d1117]/50 p-6 md:p-12 min-h-[600px] lg:min-h-[700px] cursor-grab active:cursor-grabbing">
+                <div id="mermaid-container" class="w-full flex justify-center items-center bg-[#0d1117]/50 p-6 md:p-12 h-[600px] md:h-[800px] cursor-grab active:cursor-grabbing">
                     <div class="mermaid w-full h-full flex justify-center items-center">
 graph TD;
     Shell(Interactive Shell) --> CoreKernel;
