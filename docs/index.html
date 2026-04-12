@@ -30,18 +30,14 @@
                 fit: true,
                 center: true,
                 minZoom: 0.1,
-                maxZoom: 10,
-                customEventsHandler: {
-                    init: (options) => {
-                        options.instance.fit();
-                        options.instance.center();
-                    }
-                }
+                maxZoom: 10
             });
 
-            // Extra pass to ensure perfect framing
+            // Smart Zoom: Expand for readability on load
             window.panZoom.resize();
             window.panZoom.fit();
+            window.panZoom.center();
+            window.panZoom.zoomBy(1.2); // 20% closer for immediate impact
             window.panZoom.center();
 
             // Handle responsiveness on resize
