@@ -15,7 +15,7 @@
             startOnLoad: false, 
             theme: 'dark',
             flowchart: { 
-                padding: 100,
+                padding: 40,
                 useMaxWidth: true,
                 htmlLabels: true
             }
@@ -26,12 +26,16 @@
             const { render } = mermaid;
             const element = document.querySelector('.mermaid');
             const graphDefinition = element.textContent;
-            const { svg } = await render('mermaid-svg', graphDefinition);
+            let { svg } = await render('mermaid-svg', graphDefinition);
+            
+            // Technical Decontamination: Strip hardcoded dimensions to prevent cropping
+            svg = svg.replace(/width=".*?"/, 'width="100%"');
+            svg = svg.replace(/height=".*?"/, 'height="100%"');
+            svg = svg.replace(/style=".*?"/, '');
+            
             element.innerHTML = svg;
 
             // Initialize Pan & Zoom
-            const svgElement = document.getElementById('mermaid-svg');
-            
             window.panZoom = svgPanZoom('#mermaid-svg', {
                 zoomEnabled: true,
                 controlIconsEnabled: false,
@@ -45,10 +49,8 @@
             window.panZoom.resize();
             window.panZoom.fit();
             window.panZoom.center();
-            window.panZoom.zoomBy(1.1); // Focused Zoom
-            window.panZoom.center();
 
-            // Handle responsiveness on resize
+            // Resilience on resize
             window.addEventListener('resize', () => {
                 window.panZoom.resize();
                 window.panZoom.fit();
@@ -72,6 +74,14 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
         }
         .live-dot { animation: pulse-live 2s infinite; }
+        
+        /* Force SVG compliance to prevent cropping */
+        #mermaid-svg { 
+            width: 100% !important; 
+            height: 100% !important; 
+            max-width: 100%;
+            display: block;
+        }
     </style>
 </head>
 <body class="selection:bg-indigo-500 selection:text-white">
@@ -181,7 +191,7 @@
                 </div>
             </div>
 
-            <div class="glass rounded-[32px] overflow-hidden border border-white/10 relative group h-[500px] md:h-[600px]">
+            <div class="glass rounded-[32px] overflow-hidden border border-white/10 relative group h-[500px] md:h-[700px]">
                 <div class="absolute top-4 right-4 z-20 flex space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button onclick="window.panZoom.zoomIn()" class="p-2 glass rounded-lg hover:bg-white/10"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
                     <button onclick="window.panZoom.zoomOut()" class="p-2 glass rounded-lg hover:bg-white/10"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
