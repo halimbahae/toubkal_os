@@ -177,8 +177,10 @@ pub fn process_command(cmd: &[u8], cmd_len: usize) {
                 return;
             }
 
-            vfs::list_children(&target, |name| {
-                // Colour directories distinctly.
+            // Collect names first so the VFS lock is released before we
+            // call is_dir(), which would re-acquire the same spinlock.
+            let names = vfs::list_children_to_vec(&target);
+            for name in &names {
                 let p = alloc::format!("{}/{}", if target == "/" { "" } else { &target }, name);
                 if vfs::is_dir(&p) {
                     uart::print(uart::color::BLUE);
@@ -189,7 +191,7 @@ pub fn process_command(cmd: &[u8], cmd_len: usize) {
                     uart::print(name);
                 }
                 uart::print("  ");
-            });
+            }
             uart::println("\n");
         }
 
