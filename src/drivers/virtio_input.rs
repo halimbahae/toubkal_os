@@ -14,7 +14,13 @@ pub static INPUT_DEVICES: Lazy<Mutex<[Option<InputDevice>; 4]>> =
     Lazy::new(|| Mutex::new([None, None, None, None]));
 
 pub fn initialize_input_device(base_ptr: usize) {
-    let header = NonNull::new(base_ptr as *mut VirtIOHeader).unwrap();
+    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+        Some(h) => h,
+        None => {
+            dmesg::log("virtio_input: Invalid base address (null pointer), skipping.");
+            return;
+        }
+    };
     
     let transport = match unsafe { MmioTransport::new(header) } {
         Ok(t) => t,

@@ -29,7 +29,13 @@ pub static HARD_DRIVE: Lazy<Mutex<Option<VirtIOBlk<VirtioHal, MmioTransport>>>> 
     Lazy::new(|| Mutex::new(None));
 
 pub fn initialize_blk_device(base_ptr: usize) {
-    let header = NonNull::new(base_ptr as *mut VirtIOHeader).unwrap();
+    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+        Some(h) => h,
+        None => {
+            dmesg::log("virtio_blk: Invalid base address (null pointer), skipping.");
+            return;
+        }
+    };
 
     let transport = match unsafe { MmioTransport::new(header) } {
         Ok(t) => t,

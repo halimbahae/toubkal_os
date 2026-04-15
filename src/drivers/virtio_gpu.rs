@@ -14,7 +14,13 @@ pub static GPU: Lazy<Mutex<Option<VirtIOGpu<VirtioHal, MmioTransport>>>> =
     Lazy::new(|| Mutex::new(None));
 
 pub fn initialize_gpu_device(base_ptr: usize) {
-    let header = NonNull::new(base_ptr as *mut VirtIOHeader).unwrap();
+    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+        Some(h) => h,
+        None => {
+            dmesg::log("virtio_gpu: Invalid base address (null pointer), skipping.");
+            return;
+        }
+    };
     
     let transport = match unsafe { MmioTransport::new(header) } {
         Ok(t) => t,

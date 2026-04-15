@@ -14,7 +14,13 @@ pub static NETWORK_INTERFACE: Lazy<Mutex<Option<VirtIONet<VirtioHal, MmioTranspo
     Lazy::new(|| Mutex::new(None));
 
 pub fn initialize_net_device(base_ptr: usize) {
-    let header = NonNull::new(base_ptr as *mut VirtIOHeader).unwrap();
+    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+        Some(h) => h,
+        None => {
+            dmesg::log("virtio_net: Invalid base address (null pointer), skipping.");
+            return;
+        }
+    };
     
     // Create the transport
     let status_ptr = base_ptr.wrapping_add(0x70) as *mut u32;
