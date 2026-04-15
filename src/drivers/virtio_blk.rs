@@ -11,10 +11,9 @@ use spin::{Mutex, Lazy};
 use core::sync::atomic::{fence, Ordering};
 use virtio_drivers::{
     device::blk::{VirtIOBlk, SECTOR_SIZE},
-    transport::mmio::{MmioTransport, VirtIOHeader},
+    transport::mmio::MmioTransport,
     Hal, BufferDirection, PhysAddr,
 };
-use core::ptr::NonNull;
 use crate::drivers::virtio_hal::VirtioHal;
 use super::dmesg;
 
@@ -29,12 +28,9 @@ pub static HARD_DRIVE: Lazy<Mutex<Option<VirtIOBlk<VirtioHal, MmioTransport>>>> 
     Lazy::new(|| Mutex::new(None));
 
 pub fn initialize_blk_device(base_ptr: usize) {
-    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+    let header = match crate::drivers::virtio::header_from_ptr(base_ptr, "virtio_blk") {
         Some(h) => h,
-        None => {
-            dmesg::log("virtio_blk: Invalid base address (null pointer), skipping.");
-            return;
-        }
+        None => return,
     };
 
     let transport = match unsafe { MmioTransport::new(header) } {

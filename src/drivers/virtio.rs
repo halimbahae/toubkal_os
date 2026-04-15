@@ -1,8 +1,25 @@
-// drivers/virtio.rs - VirtIO MMIO Probing Stubs
+// drivers/virtio.rs - VirtIO MMIO Probing and Shared Utilities
 
 use super::dmesg;
 use alloc::vec::Vec;
 use spin::{Mutex, Lazy};
+use core::ptr::NonNull;
+use virtio_drivers::transport::mmio::VirtIOHeader;
+
+/// Convert a raw MMIO base address into a `NonNull<VirtIOHeader>`.
+///
+/// Returns `None` and logs a dmesg message if `base_ptr` is zero, so each
+/// driver can do a single `match` / `?` instead of repeating the same
+/// null-check block.
+pub fn header_from_ptr(base_ptr: usize, driver: &str) -> Option<NonNull<VirtIOHeader>> {
+    match NonNull::new(base_ptr as *mut VirtIOHeader) {
+        Some(h) => Some(h),
+        None => {
+            dmesg::log(&alloc::format!("{}: null base address, skipping.", driver));
+            None
+        }
+    }
+}
 
 // To store detected devices for `ifconfig` output
 #[derive(Debug, Clone)]

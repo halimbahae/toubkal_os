@@ -3,9 +3,8 @@
 use spin::{Mutex, Lazy};
 use virtio_drivers::{
     device::gpu::VirtIOGpu,
-    transport::mmio::{MmioTransport, VirtIOHeader},
+    transport::mmio::MmioTransport,
 };
-use core::ptr::NonNull;
 use crate::drivers::virtio_hal::VirtioHal;
 use super::dmesg;
 
@@ -14,12 +13,9 @@ pub static GPU: Lazy<Mutex<Option<VirtIOGpu<VirtioHal, MmioTransport>>>> =
     Lazy::new(|| Mutex::new(None));
 
 pub fn initialize_gpu_device(base_ptr: usize) {
-    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+    let header = match crate::drivers::virtio::header_from_ptr(base_ptr, "virtio_gpu") {
         Some(h) => h,
-        None => {
-            dmesg::log("virtio_gpu: Invalid base address (null pointer), skipping.");
-            return;
-        }
+        None => return,
     };
     
     let transport = match unsafe { MmioTransport::new(header) } {

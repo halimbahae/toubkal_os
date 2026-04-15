@@ -3,9 +3,8 @@
 use spin::{Mutex, Lazy};
 use virtio_drivers::{
     device::net::VirtIONet,
-    transport::mmio::{MmioTransport, VirtIOHeader},
+    transport::mmio::MmioTransport,
 };
-use core::ptr::NonNull;
 use super::dmesg;
 use crate::drivers::virtio_hal::VirtioHal;
 
@@ -14,12 +13,9 @@ pub static NETWORK_INTERFACE: Lazy<Mutex<Option<VirtIONet<VirtioHal, MmioTranspo
     Lazy::new(|| Mutex::new(None));
 
 pub fn initialize_net_device(base_ptr: usize) {
-    let header = match NonNull::new(base_ptr as *mut VirtIOHeader) {
+    let header = match crate::drivers::virtio::header_from_ptr(base_ptr, "virtio_net") {
         Some(h) => h,
-        None => {
-            dmesg::log("virtio_net: Invalid base address (null pointer), skipping.");
-            return;
-        }
+        None => return,
     };
     
     // Create the transport
