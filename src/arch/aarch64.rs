@@ -100,7 +100,7 @@ pub fn disable_irq() -> usize {
             "mrs {tmp}, daif",
             "msr daifset, #2",
             tmp = out(reg) state,
-            options(nomem, nostack, preserves_flags),
+            options(nostack, preserves_flags),
         );
     }
     state
@@ -113,7 +113,7 @@ pub fn restore_irq(state: usize) {
         core::arch::asm!(
             "msr daif, {tmp}",
             tmp = in(reg) state,
-            options(nomem, nostack, preserves_flags),
+            options(nostack, preserves_flags),
         );
     }
 }

@@ -38,7 +38,7 @@ pub extern "C" fn handle_irq(ctx: *mut Context) -> *mut Context {
 pub fn init_interrupts() {
     idt::init();
     // Re-enable interrupts on the CPU
-    unsafe { core::arch::asm!("sti", options(nomem, nostack, preserves_flags)); }
+    unsafe { core::arch::asm!("sti", options(nostack, preserves_flags)); }
 }
 
 /// Approximate CPU frequency used for RDTSC → ms conversion.
@@ -93,7 +93,6 @@ pub fn disable_irq() -> usize {
             "pop {tmp}",
             "cli",
             tmp = out(reg) state,
-            options(nomem, nostack),
         );
     }
     state
@@ -107,7 +106,6 @@ pub fn restore_irq(state: usize) {
             "push {tmp}",
             "popfq",
             tmp = in(reg) state,
-            options(nomem, nostack),
         );
     }
 }
